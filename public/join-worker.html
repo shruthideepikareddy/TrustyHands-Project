@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Worker Onboarding | TrustyHands</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #606c38;
+            --primary-dark: #283618;
+            --primary: #606c38;
+            --primary-dark: #283618;
+            --secondary: #dda15e;
+            --accent: #bc6c25;
+            --tigers-eye: #bc6c25;
+            --earth-yellow: #dda15e;
+            --bg-light: #fefae0;
+            --white: #ffffff;
+            --text-main: #2c3e50;
+            --text-light: #7f8c8d;
+            --border: #e0e0e0;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f8f9fa;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .back-home {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .back-home:hover {
+            transform: translateX(-5px);
+            color: var(--accent);
+        }
+
+        /* Stepper UI */
+        .stepper-container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 700px;
+            margin: 40px auto;
+            position: relative;
+        }
+
+        .stepper-container::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #eee;
+            z-index: 1;
+        }
+
+        .step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            background: #f8f9fa;
+            padding: 0 15px;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border: 2px solid #eee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: 700;
+            color: #999;
+            transition: var(--transition);
+        }
+
+        .step.active .step-circle {
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 0 5px rgba(96, 108, 56, 0.1);
+        }
+
+        .step.completed .step-circle {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+
+        .step-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #999;
+        }
+
+        .step.active .step-label {
+            color: var(--primary);
+        }
+
+        /* Application Form */
+        .onboarding-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 50px;
+            animation: slideUp 0.5s ease;
+        }
+
+        .form-section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            color: var(--primary-dark);
+        }
+
+        .form-section-title i {
+            width: 45px;
+            height: 45px;
+            background: rgba(96, 108, 56, 0.1);
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1.5px solid #eee;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: #fafafa;
+        }
+
+        .locate-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .locate-btn:hover {
+            background: rgba(96, 108, 56, 0.1);
+            color: var(--primary-dark);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(96, 108, 56, 0.05);
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .upload-zone:hover {
+            border-color: var(--primary);
+            background: rgba(96, 108, 56, 0.02);
+        }
+
+        .upload-zone i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .preview-img {
+            max-width: 100%;
+            max-height: 120px;
+            border-radius: 10px;
+            display: none;
+            margin-bottom: 10px;
+            object-fit: contain;
+        }
+
+        .btn-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-next {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-next:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-prev {
+            background: #eee;
+            color: var(--text-main);
+        }
+
+        /* Status & Dashboard */
+        .status-hero {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .status-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .progress-box {
+            max-width: 450px;
+            margin: 40px auto;
+            text-align: left;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .progress-line {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .p-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #eee;
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+
+        .progress-line.active .p-dot {
+            background: var(--primary);
+            box-shadow: 0 0 0 5px rgba(96, 108, 56, 0.2);
+        }
+
+        .progress-line.done .p-dot {
+            background: #27ae60;
+        }
+
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .sidebar-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 4px solid var(--primary);
+            object-fit: cover;
+            display: block;
+        }
+
+        .job-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 6px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .job-card:hover {
+            transform: translateX(5px);
+        }
+
+        .btn-approve-mock {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            z-index: 2000;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            font-weight: 700;
+            border: none;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+
+        /* Profile Dropdown Styles (Ported from Home) */
+        .user-profile-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: 20px;
+        }
+
+        .profile-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            width: 250px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .profile-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .profile-dropdown .user-info {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-dropdown a {
+            text-decoration: none;
+            color: var(--text-main);
+            display: block;
+            padding: 12px 20px;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-dropdown a:hover {
+            background: var(--bg-light);
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container header-flex">
+            <a href="home.html" class="logo">
+                <i class="fas fa-hands-helping"></i>
+                <span>TrustyHands</span>
+            </a>
+            <div style="display: flex; align-items: center;">
+                <a href="home.html" class="back-home" id="universalHome">
+                    <i class="fas fa-arrow-left"></i> Back to Homepage
+                </a>
+
+                <!-- Profile Container -->
+                <div class="user-profile-container" id="userProfile" style="display: none;">
+                    <div class="profile-circle" id="profileToggle">
+                        <span id="userInitials">U</span>
+                    </div>
+
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="user-info">
+                            <div class="profile-circle" id="dropdownInitials"
+                                style="width: 32px; height: 32px; font-size: 0.8rem;">U</div>
+                            <div style="flex: 1; overflow: hidden;">
+                                <div id="userName"
+                                    style="font-weight: 700; font-size: 0.9rem; white-space: nowrap; text-overflow: ellipsis; overflow: hidden;">
+                                    User</div>
+                                <div id="userEmail"
+                                    style="font-size: 0.75rem; color: var(--text-light); white-space: nowrap; text-overflow: ellipsis; overflow: hidden;">
+                                    email@example.com</div>
+                            </div>
+                        </div>
+                        <a href="profile.html"><i class="fas fa-user"></i> My Profile</a>
+                        <a href="bookings.html"><i class="fas fa-history"></i> My Bookings</a>
+                        <a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container" id="mainFlow">
+        <!-- Flow Segment: Registration Wizard -->
+        <div id="registrationPart">
+            <div class="stepper-container">
+                <div class="step active" id="s1">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Basic info</div>
+                </div>
+                <div class="step" id="s2">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Expertise</div>
+                </div>
+                <div class="step" id="s3">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Verification</div>
+                </div>
+            </div>
+
+            <div class="onboarding-card">
+                <form id="onboardingForm" novalidate>
+                    <!-- Wizard: Step 1 -->
+                    <div class="wizard-step" id="wStep1">
+                        <h3 class="form-section-title"><i class="fas fa-user"></i> Tell us who you are</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Full Legal Name</label>
+                                <input type="text" id="fName" placeholder="e.g. John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Working Phone</label>
+                                <input type="tel" id="fPhone" placeholder="+1 (234) 567-890" required>
+                            </div>
+                        </div>
+                        <div class="form-grid" style="grid-template-columns: 1.5fr 1fr 1fr;">
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="fEmail" placeholder="john@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Select Gender</label>
+                                <select id="fGender" required>
+                                    <option value="">Select...</option>
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                    <label style="margin-bottom: 0;">Work City</label>
+                                    <button type="button" id="locateWorkerBtn" class="locate-btn">
+                                        <i class="fas fa-location-arrow"></i> Locate
+                                    </button>
+                                </div>
+                                <select id="fCity" required>
+                                    <option value="">Select City...</option>
+                                    <option>Mumbai</option>
+                                    <option>Delhi</option>
+                                    <option>Bangalore</option>
+                                    <option>Hyderabad</option>
+                                    <option>Ahmedabad</option>
+                                    <option>Chennai</option>
+                                    <option>Kolkata</option>
+                                    <option>Pune</option>
+                                    <option id="otherCityOption" value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Village / Town / Locality</label>
+                                <input type="text" id="fLocality" placeholder="e.g. Sector 5, Vashi" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Pincode</label>
+                                <input type="text" id="fPincode" placeholder="e.g. 400703" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wizard: Step 2 -->
+                    <div class="wizard-step" id="wStep2" style="display: none;">
+                        <h3 class="form-section-title"><i class="fas fa-tools"></i> Your Skills & Rate</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Primary Specialization</label>
+                                <select id="fService" required>
+                                    <option value="">Choose a skill...</option>
+                                    <option>Plumbing Services</option>
+                                    <option>Electrical Work</option>
+                                    <option>Deep Cleaning</option>
+                                    <option>Carpentry</option>
+                                    <option>Painting Services</option>
+                                    <option>AC Service</option>
+                                    <option>Packers & Movers</option>
+                                    <option>Kitchen Cleaning</option>
+                                    <option>Event Staffing</option>
+                                    <option>Home Sanitization</option>
+                                    <option>Babysitting</option>
+                                    <option>Gardening Services</option>
+                                    <option>Bathroom Cleaning</option>
+                                    <option>Fridge Repair</option>
+                                    <option>TV Repair</option>
+                                    <option>Cook Services</option>
+                                    <option>Washing Machine Repair</option>
+                                    <option>Car Detailing</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Experience Level</label>
+                                <select id="fExp" required>
+                                    <option value="">Select...</option>
+                                    <option>0-2 Years (Junior)</option>
+                                    <option>2-5 Years (Professional)</option>
+                                    <option>5-10 Years (Expert)</option>
+                                    <option>10+ Years (Master)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 25px;">
+                            <label>Base Hourly Rate (₹)</label>
+                            <input type="number" id="fRate" placeholder="e.g. 350" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Professional Bio</label>
+                            <textarea id="fBio" rows="3"
+                                placeholder="Tell potential customers why they should hire you..." required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Wizard: Step 3 -->
+                    <div class="wizard-step" id="wStep3" style="display: none;">
+                        <h3 class="form-section-title"><i class="fas fa-shield-alt"></i> Documents & Identity</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Identity Proof (ID Card)</label>
+                                <div class="upload-zone" onclick="document.getElementById('idUp').click()">
+                                    <img id="idPreview" class="preview-img">
+                                    <i class="fas fa-id-badge" id="idIcon"></i>
+                                    <p id="idName">Click to upload ID photo</p>
+                                    <input type="file" id="idUp" style="display:none" accept="image/*">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Profile Photo</label>
+                                <div class="upload-zone" onclick="document.getElementById('faceUp').click()">
+                                    <img id="facePreview" class="preview-img">
+                                    <i class="fas fa-camera" id="faceIcon"></i>
+                                    <p id="faceName">Professional face photo</p>
+                                    <input type="file" id="faceUp" style="display:none" accept="image/*">
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 30px;">
+                            <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer;">
+                                <input type="checkbox" style="width: 20px; height: 20px;" required>
+                                <span style="font-size: 0.9rem;">I confirm that I have never been convicted of a
+                                    crime
+                                    and provide accurate information for verification.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="button" class="btn btn-prev" id="prevBtn"
+                            style="visibility:hidden">Previous</button>
+                        <button type="button" class="btn btn-next" id="nextBtn">Continue <i
+                                class="fas fa-arrow-right"></i></button>
+                        <button type="submit" class="btn btn-next" id="subBtn" style="display:none">Submit
+                            Application
+                            <i class="fas fa-check-circle"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Pending Review Segment -->
+        <div id="pendingReview" style="display: none; animation: fadeIn 0.5s ease;">
+            <div class="onboarding-card" style="text-align: center; padding: 60px 40px;">
+                <div class="status-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h1 style="font-size: 2.2rem; color: var(--primary-dark); margin-bottom: 15px;">Application Under Review
+                </h1>
+                <p style="color: var(--text-light); font-size: 1.1rem; max-width: 600px; margin: 0 auto 40px;">
+                    Thanks for applying, <span id="pName"
+                        style="color: var(--primary); font-weight: 700;">Worker</span>!
+                    Our team is currently verifying your documents. This usually takes less than 24 hours.
+                </p>
+
+                <div class="progress-box">
+                    <div class="progress-line done">
+                        <div class="p-dot"></div>
+                        <div>
+                            <strong>Form Submitted</strong>
+                            <p style="font-size: 0.8rem; color: #888;">Complete</p>
+                        </div>
+                    </div>
+                    <div class="progress-line active">
+                        <div class="p-dot"></div>
+                        <div>
+                            <strong>Document Verification</strong>
+                            <p style="font-size: 0.8rem; color: #888;">In Progress...</p>
+                        </div>
+                    </div>
+                    <div class="progress-line">
+                        <div class="p-dot"></div>
+                        <div>
+                            <strong>Final Approval</strong>
+                            <p style="font-size: 0.8rem; color: #888;">Pending</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px;">
+                    <a href="home.html" class="btn btn-prev" style="display: inline-flex; visibility: visible;">
+                        <i class="fas fa-home"></i> Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flow Segment: Expert Dashboard -->
+    <div id="expertPortal" style="display: none;">
+        <div style="margin-bottom: 30px; display:flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h1 style="font-size: 2rem; color: var(--primary-dark);">Welcome back, <span id="dName">Expert</span>!
+                </h1>
+                <p style="color: var(--text-light);">You have 3 new deals in your area today.</p>
+            </div>
+            <div style="text-align: right;">
+                <div
+                    style="background: #eafaf1; color: #27ae60; padding: 5px 15px; border-radius: 20px; font-weight: 700; display: inline-block;">
+                    <i class="fas fa-circle" style="font-size: 0.6rem; vertical-align: middle;"></i> Verified
+                    Professional
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-layout">
+            <aside class="sidebar-card">
+                <img src="" id="dImg" class="profile-img" alt="Profile">
+                <h2 style="text-align: center; margin-bottom: 5px;" id="dFullName">John Doe</h2>
+                <p style="text-align: center; color: var(--text-light); font-weight: 600;" id="dService">Plumbing
+                    Expert</p>
+
+                <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                        <span style="color: #888">Rating</span>
+                        <strong>4.9 <i class="fas fa-star" style="color: #f1c40f"></i></strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                        <span style="color: #888">Jobs Done</span>
+                        <strong>0</strong>
+                    </div>
+                </div>
+            </aside>
+
+            <main>
+                <h3 style="margin-bottom: 20px;"><i class="fas fa-bolt" style="color: var(--accent)"></i> Live Jobs
+                    Ready to Accept</h3>
+                <div id="jobList">
+                    <!-- Job cards loaded here -->
+                </div>
+            </main>
+        </div>
+    </div>
+    </div>
+
+    <!-- Status Polling Feedback (Admin view will approve) -->
+    <div id="statusAlert"
+        style="display: none; position: fixed; bottom: 30px; right: 30px; background: var(--primary); color: white; padding: 15px 25px; border-radius: 12px; box-shadow: var(--shadow); z-index: 2000; animation: slideUp 0.5s ease;">
+        <i class="fas fa-check-circle"></i> Application Status Updated!
+    </div>
+
+    <script>
+        // Data Store
+        let currentStepNum = 1;
+        const workerStore = {};
+        let pollingInterval = null;
+
+        // 0. Geolocation Fetching
+        const locateBtn = document.getElementById('locateWorkerBtn');
+        if (locateBtn) {
+            locateBtn.addEventListener('click', async () => {
+                if (!navigator.geolocation) {
+                    alert('Geolocation is not supported by your browser');
+                    return;
+                }
+
+                locateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Locating...';
+                locateBtn.disabled = true;
+
+                try {
+                    const pos = await new Promise((resolve, reject) => {
+                        navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 10000 });
+                    });
+
+                    const { latitude, longitude } = pos.coords;
+                    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`;
+                    const resp = await fetch(url);
+                    const geo = await resp.json();
+
+                    const city = geo.address.city || geo.address.town || geo.address.village || geo.address.municipality || geo.address.county || "";
+
+                    // Locality search (Fallback in order of specificity)
+                    const locality = geo.address.suburb ||
+                        geo.address.neighbourhood ||
+                        geo.address.village ||
+                        geo.address.hamlet ||
+                        geo.address.subdistrict ||
+                        geo.address.road ||
+                        "";
+
+                    const postCode = geo.address.postcode || "";
+
+                    if (city) {
+                        const citySelect = document.getElementById('fCity');
+                        let matched = false;
+                        for (let i = 0; i < citySelect.options.length; i++) {
+                            if (citySelect.options[i].text.toLowerCase() === city.toLowerCase()) {
+                                citySelect.selectedIndex = i;
+                                matched = true;
+                                break;
+                            }
+                        }
+
+                        if (!matched) {
+                            const newOpt = new Option(city, city);
+                            citySelect.add(newOpt, citySelect.options[citySelect.options.length - 1]);
+                            citySelect.value = city;
+                        }
+                    }
+
+                    if (locality) document.getElementById('fLocality').value = locality;
+                    if (postCode) document.getElementById('fPincode').value = postCode;
+                } catch (err) {
+                    console.error("Geo error:", err);
+                    alert('Unable to retrieve location. Please select manually.');
+                } finally {
+                    locateBtn.innerHTML = '<i class="fas fa-location-arrow"></i> Locate';
+                    locateBtn.disabled = false;
+                }
+            });
+        }
+
+        // 1. Wizard Logic
+        const next = document.getElementById('nextBtn');
+        const prev = document.getElementById('prevBtn');
+        const submit = document.getElementById('subBtn');
+
+        function updateUI() {
+            // Steps
+            document.querySelectorAll('.wizard-step').forEach(w => w.style.display = 'none');
+            const targetStep = document.getElementById(`wStep${currentStepNum}`);
+            if (targetStep) targetStep.style.display = 'block';
+
+            // Indicators
+            document.querySelectorAll('.step').forEach((s, i) => {
+                s.classList.remove('active', 'completed');
+                if (i + 1 < currentStepNum) s.classList.add('completed');
+                if (i + 1 === currentStepNum) s.classList.add('active');
+            });
+
+            // Buttons
+            prev.style.visibility = (currentStepNum === 1) ? 'hidden' : 'visible';
+            if (currentStepNum === 3) {
+                next.style.display = 'none';
+                submit.style.display = 'block';
+            } else {
+                next.style.display = 'block';
+                submit.style.display = 'none';
+            }
+        }
+
+        next.addEventListener('click', () => {
+            if (validateStep(currentStepNum)) {
+                currentStepNum++;
+                updateUI();
+                window.scrollTo(0, 0);
+            }
+        });
+
+        prev.addEventListener('click', () => {
+            currentStepNum--;
+            updateUI();
+            window.scrollTo(0, 0);
+        });
+
+        function validateStep(n) {
+            const stepEl = document.getElementById(`wStep${n}`);
+            const inputs = stepEl.querySelectorAll('input[required], select[required], textarea[required]');
+            let ok = true;
+            inputs.forEach(i => {
+                if (!i.value) { i.style.borderColor = '#e74c3c'; ok = false; }
+                else { i.style.borderColor = 'var(--border)'; }
+            });
+            if (!ok) alert("Please fill in all required fields before continuing.");
+            return ok;
+        }
+
+        // 2. File Previews & Handling
+        document.getElementById('idUp').onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                document.getElementById('idName').textContent = file.name;
+                const reader = new FileReader();
+                reader.onload = (re) => {
+                    workerStore.idProof = re.target.result;
+                    const preview = document.getElementById('idPreview');
+                    preview.src = re.target.result;
+                    preview.style.display = 'inline-block';
+                    document.getElementById('idIcon').style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+        document.getElementById('faceUp').onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                document.getElementById('faceName').textContent = file.name;
+                const reader = new FileReader();
+                reader.onload = (re) => {
+                    workerStore.photo = re.target.result;
+                    const preview = document.getElementById('facePreview');
+                    preview.src = re.target.result;
+                    preview.style.display = 'inline-block';
+                    document.getElementById('faceIcon').style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+
+        // 3. Final Submission
+        document.getElementById('onboardingForm').onsubmit = async (e) => {
+            e.preventDefault();
+            console.log("Submit triggered");
+
+            const subBtn = document.getElementById('subBtn');
+            const originalBtnText = subBtn.innerHTML;
+
+            try {
+                // Manual validation
+                const idFile = document.getElementById('idUp').files[0];
+                const faceFile = document.getElementById('faceUp').files[0];
+
+                if (!idFile || !faceFile) {
+                    alert("⚠️ Actions Required:\nPlease upload both your ID proof and profile photo before submitting.");
+                    return;
+                }
+
+                const consentBox = document.querySelector('input[type="checkbox"][required]');
+                if (consentBox && !consentBox.checked) {
+                    alert("⚠️ Actions Required:\nPlease check the confirmation box to proceed.");
+                    return;
+                }
+
+                submit.disabled = true;
+                const originalBtnText = submit.innerHTML;
+                submit.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+
+                // Prepare Data for Backend
+                const formData = new FormData();
+                formData.append('full_name', document.getElementById('fName').value);
+                formData.append('phone', document.getElementById('fPhone').value);
+                formData.append('email', document.getElementById('fEmail').value);
+                formData.append('gender', document.getElementById('fGender').value);
+                formData.append('location', `${document.getElementById('fLocality').value}, ${document.getElementById('fCity').value} ${document.getElementById('fPincode').value}`);
+
+                formData.append('service_type', document.getElementById('fService').value);
+
+                // Parse experience to number
+                const expVal = document.getElementById('fExp').value;
+                let expNum = 1;
+                if (expVal.includes('2-5')) expNum = 3;
+                else if (expVal.includes('5-10')) expNum = 7;
+                else if (expVal.includes('10+')) expNum = 12;
+                formData.append('experience', expNum);
+
+                formData.append('min_price_per_hour', document.getElementById('fRate').value);
+                formData.append('max_price_per_hour', document.getElementById('fRate').value);
+                formData.append('skills', document.getElementById('fBio').value); // Using bio as skills/description
+
+                // Files
+                if (idFile) formData.append('id_proof', idFile);
+                if (faceFile) formData.append('profile_picture', faceFile);
+
+                // Agreements (Backend expects 'true' or true)
+                formData.append('agreement', 'true');
+                formData.append('confirmation', 'true');
+
+                // Backend required fields that are missing in UI (sending defaults)
+                formData.append('dob', '1990-01-01'); // Mock DOB
+                formData.append('languages', 'English, Hindi'); // Mock Languages
+                formData.append('available_hours', 'Full-time (9 AM - 6 PM)'); // Mock Hours
+
+                const response = await fetch('/api/workers/register', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.error || 'Server error during registration');
+                }
+
+                console.log("Registration successful:", result);
+
+                // Switch UI
+                document.getElementById('registrationPart').style.display = 'none';
+                document.getElementById('pendingReview').style.display = 'block';
+
+                const firstName = (document.getElementById('fName').value || "Worker").split(' ')[0];
+                document.getElementById('pName').textContent = firstName;
+                document.getElementById('universalHome').style.display = 'none';
+
+                window.scrollTo(0, 0);
+
+                // Clear localStorage logic (optional)
+                localStorage.removeItem('worker_temp_store');
+
+            } catch (err) {
+                console.error("Submission error details:", err);
+                alert("Submission failed: " + err.message);
+                submit.disabled = false;
+                submit.innerHTML = '<i class="fas fa-check-circle"></i> Submit Application';
+            }
+        };
+
+        // Status polling and dashboard logic removed/refactored for backend integration
+        function switchToDashboard(data) {
+            document.getElementById('pendingReview').style.display = 'none';
+            document.getElementById('expertPortal').style.display = 'block';
+
+            document.getElementById('dName').textContent = (data.full_name || data.name || "Expert").split(' ')[0];
+            document.getElementById('dFullName').textContent = data.full_name || data.name;
+            document.getElementById('dService').textContent = data.service_type || data.service;
+            if (data.profile_picture_path) {
+                document.getElementById('dImg').src = data.profile_picture_path.startsWith('http') ?
+                    data.profile_picture_path : '/' + data.profile_picture_path.replace(/\\/g, '/');
+            }
+
+            loadJobs();
+            window.scrollTo(0, 0);
+        }
+
+        function loadJobs() {
+            const jobs = [
+                { id: 101, user: 'Sarah L.', task: 'Kitchen Sink Leak', loc: '0.5 mi', pay: '₹400' },
+                { id: 102, user: 'Metro Mall', task: 'Washroom Maintenance', loc: '2.1 mi', pay: '₹1,200' },
+                { id: 103, user: 'Amit K.', task: 'New Tap Installation', loc: '1.4 mi', pay: '₹350' }
+            ];
+
+            const list = document.getElementById('jobList');
+            list.innerHTML = jobs.map(j => `
+                <div class="job-card" id="j-${j.id}">
+                    <div>
+                        <h4 style="font-size: 1.2rem; color: var(--primary);">${j.task}</h4>
+                        <div style="color: #666; font-size: 0.9rem; margin-top: 5px;">
+                            <span><i class="fas fa-user"></i> ${j.user}</span> &nbsp; | &nbsp; 
+                            <span><i class="fas fa-map-marker-alt"></i> ${j.loc} away</span>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 1.4rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 10px;">${j.pay}</div>
+                        <button class="btn btn-next" style="padding: 10px 20px;" onclick="grabJob(${j.id}, '${j.user}')">Accept Job</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.grabJob = (id, user) => {
+            const el = document.getElementById(`j-${id}`);
+            el.innerHTML = `
+                <div style="width: 100%; text-align: center; color: #27ae60; font-weight: 700; background: #eafaf1; padding: 20px; border-radius: 12px;">
+                    <i class="fas fa-check-circle"></i> JOB SECURED! Your professional profile has been sent to ${user}.
+                </div>
+            `;
+            alert(`✅ Success: Your details have been sent to ${user}. They will contact you shortly!`);
+        };
+    </script>
+
+    <!-- Auth & Profile Scripts -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth-check.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Check auth (public page, don't redirect)
+            const user = await checkAuth(false);
+
+            if (user) {
+                const profileContainer = document.getElementById('userProfile');
+                if (profileContainer) profileContainer.style.display = 'flex';
+
+                // Populate profile
+                const initials = (user.firstName.charAt(0) + (user.lastName ? user.lastName.charAt(0) : '')).toUpperCase() || 'U';
+
+                const els = {
+                    userInitials: document.getElementById('userInitials'),
+                    dropdownInitials: document.getElementById('dropdownInitials'),
+                    userName: document.getElementById('userName'),
+                    userEmail: document.getElementById('userEmail')
+                };
+
+                if (els.userInitials) els.userInitials.textContent = initials;
+                if (els.dropdownInitials) els.dropdownInitials.textContent = initials;
+                if (els.userName) els.userName.textContent = user.firstName + (user.lastName ? ' ' + user.lastName : '');
+                if (els.userEmail) els.userEmail.textContent = user.email;
+
+                // Pre-fill form if user data available
+                if (document.getElementById('fName') && !document.getElementById('fName').value)
+                    document.getElementById('fName').value = user.firstName + ' ' + (user.lastName || '');
+
+                if (document.getElementById('fEmail') && !document.getElementById('fEmail').value)
+                    document.getElementById('fEmail').value = user.email;
+
+            }
+        });
+
+        // Profile Dropdown Toggle
+        const profileToggle = document.getElementById('profileToggle');
+        const profileDropdown = document.getElementById('profileDropdown');
+
+        if (profileToggle && profileDropdown) {
+            profileToggle.addEventListener('click', function (e) {
+                e.stopPropagation();
+                profileDropdown.classList.toggle('active');
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!profileDropdown.contains(e.target) && !profileToggle.contains(e.target)) {
+                    profileDropdown.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
